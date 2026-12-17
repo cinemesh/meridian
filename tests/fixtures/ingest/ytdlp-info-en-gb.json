@@ -1,0 +1,59 @@
+{
+ "id": "abcDEF12345",
+ "title": "Node Trees, Explained",
+ "channel": "Test Channel",
+ "uploader": "Test Channel",
+ "upload_date": "20231202",
+ "duration": 1343,
+ "webpage_url": "https://www.youtube.com/watch?v=abcDEF12345",
+ "subtitles": {
+  "en-GB": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.com/api/timedtext?lang=en-GB&fmt=vtt"
+   },
+   {
+    "ext": "json3",
+    "url": "https://www.youtube.com/api/timedtext?lang=en-GB&fmt=json3"
+   }
+  ],
+  "live_chat": [
+   {
+    "ext": "json",
+    "url": "https://example.invalid/chat"
+   }
+  ]
+ },
+ "automatic_captions": {
+  "en": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.com/api/timedtext?lang=en&fmt=vtt"
+   },
+   {
+    "ext": "json3",
+    "url": "https://www.youtube.com/api/timedtext?lang=en&fmt=json3"
+   }
+  ],
+  "en-orig": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.com/api/timedtext?lang=en-orig&fmt=vtt"
+   },
+   {
+    "ext": "json3",
+    "url": "https://www.youtube.com/api/timedtext?lang=en-orig&fmt=json3"
+   }
+  ],
+  "fr": [
+   {
+    "ext": "vtt",
+    "url": "https://www.youtube.com/api/timedtext?lang=fr&fmt=vtt"
+   },
+   {
+    "ext": "json3",
+    "url": "https://www.youtube.com/api/timedtext?lang=fr&fmt=json3"
+   }
+  ]
+ }
+}

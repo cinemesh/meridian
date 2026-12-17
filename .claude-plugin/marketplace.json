@@ -1,0 +1,33 @@
+{
+  "name": "meridian-memory",
+  "owner": {
+    "name": "Meridian contributors"
+  },
+  "metadata": {
+    "description": "Meridian, a memory plugin for Claude Code built on an Obsidian vault.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "meridian-memory",
+      "source": "./",
+      "description": "Meridian: one memory for you and Claude Code. Recall from your Obsidian vault on every prompt, vault search and writes over MCP, and session capture on Windows.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Meridian contributors"
+      },
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "memory",
+        "recall",
+        "obsidian",
+        "vault",
+        "notes",
+        "knowledge-base",
+        "mcp",
+        "windows"
+      ]
+    }
+  ]
+}

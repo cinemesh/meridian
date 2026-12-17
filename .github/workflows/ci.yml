@@ -1,0 +1,82 @@
+# The checks a contributor runs before a pull request (docs/CONTRIBUTING.md), run on every push to
+# main and every pull request. No step needs a repository secret. Meridian 0.2 supports Windows
+# only, so the tests run on Windows; the lint runs anywhere.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # uv uses the interpreter setup-python installs and never downloads one of its own.
+  UV_PYTHON: "3.13"
+  UV_PYTHON_DOWNLOADS: never
+  # Pinned so a new uv or ruff release cannot turn CI red with no change here. The actions are
+  # pinned to exact release tags for the same reason.
+  UV_VERSION: "0.12.13"
+  RUFF_VERSION: "0.17.7"
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.13"
+      - name: Install uv
+        run: python -m pip install "uv==${{ env.UV_VERSION }}"
+      - name: Ruff (rules in pyproject.toml)
+        run: uvx "ruff@${{ env.RUFF_VERSION }}" check .
+
+  pytest:
+    # The Python suite. mcp (held below 2) comes from pyproject.toml's dependencies and uv.lock.
+    # A full run takes about 13 minutes alone on a desktop machine and about 35 beside other work;
+    # the limit leaves room for a slower runner.
+    strategy:
+      matrix:
+        os: [windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.13"
+      - name: Install uv
+        run: python -m pip install "uv==${{ env.UV_VERSION }}"
+      - name: Python tests
+        run: uv run --locked pytest -q
+
+  powershell:
+    # The Windows layer and capture suites, under Windows PowerShell 5.1 (about 17 minutes alone).
+    strategy:
+      matrix:
+        os: [windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.13"
+      - name: Install uv
+        run: python -m pip install "uv==${{ env.UV_VERSION }}"
+      - name: Windows layer and capture tests
+        # run-all.ps1 starts windows/capture/tests/run-all.ps1 first, then the windows/tests suites.
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File windows/tests/run-all.ps1

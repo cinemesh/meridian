@@ -1,0 +1,4 @@
+{"type":"user","entrypoint":"sdk-cli","sessionId":"bbbbbbbb-1111-2222-3333-444444444444","cwd":"C:\\Example\\Vault","message":{"role":"user","content":"nightly pass one"}}
+{"type":"user","entrypoint":"sdk-cli","sessionId":"bbbbbbbb-1111-2222-3333-444444444444","message":{"role":"user","content":"nightly pass two"}}
+{"type":"user","entrypoint":"sdk-cli","sessionId":"bbbbbbbb-1111-2222-3333-444444444444","message":{"role":"user","content":"nightly pass three"}}
+{"type":"assistant","entrypoint":"sdk-cli","sessionId":"bbbbbbbb-1111-2222-3333-444444444444","message":{"role":"assistant","content":[{"type":"text","text":"done"}]}}

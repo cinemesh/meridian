@@ -1,0 +1,80 @@
+<svg viewBox="0 0 760 470" role="img" aria-labelledby="in-title in-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="in-title">How an ingest runs</title>
+  <desc id="in-desc">An ingest starts with a dry run that calls no model: it fetches each source into a scratch copy outside the vault, checks the vault, prints the number of model calls and a token estimate, and gives a plan token good for one run within 24 hours. Only after your yes does the run start, in the background and under the vault's pass lock. For each source it copies the source into Sources/Library once, a Sonnet session pulls claims out of it, an Opus session folds them into the Knowledge folder's pages, and a lint reports on the result. Each model has a cap of 2,000,000 tokens for the run.</desc>
+  <defs>
+    <marker id="in-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="in-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head-accent" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <rect class="d-pill" x="20" y="12" width="150" height="18" rx="9"/>
+  <text class="d-pill-t" x="95" y="25" text-anchor="middle">1  DRY RUN, NO MODEL</text>
+
+  <rect class="d-dark" x="20" y="42" width="150" height="76" rx="12"/>
+  <text class="d-td" x="95" y="68" text-anchor="middle">You ask</text>
+  <text class="d-tds" x="95" y="86" text-anchor="middle">/meridian-memory:ingest</text>
+  <text class="d-tds" x="95" y="102" text-anchor="middle">or ingest_plan</text>
+
+  <rect class="d-box" x="204" y="42" width="160" height="76" rx="12"/>
+  <text class="d-tb" x="284" y="66" text-anchor="middle">Fetch</text>
+  <text class="d-ts" x="284" y="84" text-anchor="middle">into a scratch copy</text>
+  <text class="d-ts" x="284" y="100" text-anchor="middle">outside the vault</text>
+
+  <rect class="d-box" x="398" y="42" width="160" height="76" rx="12"/>
+  <text class="d-tb" x="478" y="66" text-anchor="middle">Check and price</text>
+  <text class="d-ts" x="478" y="84" text-anchor="middle">model calls, token estimate,</text>
+  <text class="d-ts" x="478" y="100" text-anchor="middle">apply would refuse: lines</text>
+
+  <rect class="d-file" x="592" y="42" width="148" height="76" rx="12"/>
+  <text class="d-tb" x="666" y="66" text-anchor="middle">Plan token</text>
+  <text class="d-ts" x="666" y="84" text-anchor="middle">32 hex characters,</text>
+  <text class="d-ts" x="666" y="100" text-anchor="middle">one run within 24 h</text>
+
+  <path class="d-line" d="M170 80H202" marker-end="url(#in-a)"/>
+  <path class="d-line" d="M364 80H396" marker-end="url(#in-a)"/>
+  <path class="d-line" d="M558 80H590" marker-end="url(#in-a)"/>
+
+  <!-- the yes -->
+  <rect class="d-accent-box" x="560" y="150" width="180" height="44" rx="22"/>
+  <text class="d-tb" x="650" y="177" text-anchor="middle">Your yes</text>
+  <path class="d-line-accent" d="M666 118V148" marker-end="url(#in-aa)"/>
+
+  <rect class="d-pill" x="112" y="214" width="372" height="18" rx="9"/>
+  <text class="d-pill-t" x="298" y="227" text-anchor="middle">2  THE RUN, IN THE BACKGROUND: EACH SOURCE, THEN LINT</text>
+  <path class="d-line-accent" d="M650 194V204H95V240" marker-end="url(#in-aa)"/>
+
+  <rect class="d-file" x="20" y="244" width="160" height="84" rx="12"/>
+  <text class="d-tb" x="100" y="268" text-anchor="middle">Library copy</text>
+  <text class="d-tms" x="100" y="286" text-anchor="middle">Sources/Library/</text>
+  <text class="d-tms" x="100" y="300" text-anchor="middle">&lt;domain&gt;/</text>
+  <text class="d-ts" x="100" y="316" text-anchor="middle">copied once, never edited</text>
+
+  <rect class="d-box" x="210" y="244" width="160" height="84" rx="12"/>
+  <circle class="d-dot" cx="356" cy="257" r="4.5"/>
+  <text class="d-tb" x="290" y="268" text-anchor="middle">Extract</text>
+  <text class="d-ts" x="290" y="286" text-anchor="middle">Sonnet pulls claims out,</text>
+  <text class="d-ts" x="290" y="302" text-anchor="middle">with citations</text>
+  <text class="d-tms" x="290" y="318" text-anchor="middle">Read Glob Grep</text>
+
+  <rect class="d-box" x="400" y="244" width="160" height="84" rx="12"/>
+  <circle class="d-dot" cx="546" cy="257" r="4.5"/>
+  <text class="d-tb" x="480" y="268" text-anchor="middle">Fold</text>
+  <text class="d-ts" x="480" y="286" text-anchor="middle">Opus writes the pages,</text>
+  <text class="d-ts" x="480" y="302" text-anchor="middle">only in its own folder</text>
+  <text class="d-tms" x="480" y="318" text-anchor="middle">Knowledge/&lt;Folder&gt;/</text>
+
+  <rect class="d-box" x="590" y="244" width="150" height="84" rx="12"/>
+  <text class="d-tb" x="665" y="268" text-anchor="middle">Lint</text>
+  <text class="d-ts" x="665" y="286" text-anchor="middle">once, after the last</text>
+  <text class="d-ts" x="665" y="302" text-anchor="middle">source; reports only</text>
+
+  <path class="d-line" d="M180 286H208" marker-end="url(#in-a)"/>
+  <path class="d-line" d="M370 286H398" marker-end="url(#in-a)"/>
+  <path class="d-line" d="M560 286H588" marker-end="url(#in-a)"/>
+
+  <!-- leaves -->
+  <rect class="d-panel" x="20" y="352" width="720" height="104" rx="12"/>
+  <text class="d-ta" x="36" y="376">WHAT A FINISHED RUN LEAVES</text>
+  <text class="d-t" x="36" y="400">A library copy per source, new or updated Knowledge pages, one log.md line per source,</text>
+  <text class="d-t" x="36" y="420">a commit for each fold, and a result file that --status TOKEN or ingest_status reads.</text>
+  <text class="d-ts" x="36" y="442">Each model has a cap of 2,000,000 tokens for one run. Recall never adds anything from Sources/Library/.</text>
+</svg>

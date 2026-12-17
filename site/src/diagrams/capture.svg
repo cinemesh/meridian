@@ -1,0 +1,68 @@
+<svg viewBox="0 0 760 430" role="img" aria-labelledby="ca-title ca-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="ca-title">What capture does with a session</title>
+  <desc id="ca-desc">The SessionEnd hook starts a worker for that session; the SessionStart hook starts a catch-up sweep. After the checks, capture reads Claude Code's transcript, redacts it and appends the new part to the session's Episode with no model call. It then cuts the new part into pieces of at most 100,000 characters and sends each to one Sonnet call with no tools, which leaves an extract file in the inbox. Last, it starts a pass if one is due.</desc>
+  <defs>
+    <marker id="ca-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <!-- triggers -->
+  <rect class="d-dark" x="20" y="22" width="200" height="54" rx="12"/>
+  <text class="d-td" x="120" y="45" text-anchor="middle">A session ends</text>
+  <text class="d-tds" x="120" y="63" text-anchor="middle">SessionEnd: a worker for it</text>
+  <rect class="d-dark" x="20" y="92" width="200" height="54" rx="12"/>
+  <text class="d-td" x="120" y="115" text-anchor="middle">A session starts</text>
+  <text class="d-tds" x="120" y="133" text-anchor="middle">SessionStart: a catch-up sweep</text>
+
+  <!-- checks -->
+  <rect class="d-panel" x="270" y="22" width="470" height="124" rx="12"/>
+  <text class="d-ta" x="290" y="46">CHECKS FIRST</text>
+  <text class="d-t" x="290" y="70">Your exclusion files: a session, project or id they cover is skipped.</text>
+  <text class="d-t" x="290" y="92">A git vault must ignore Sources/Episodes/, or no Episode is written.</text>
+  <text class="d-t" x="290" y="114">A layout migration in progress holds capture off.</text>
+  <text class="d-t" x="290" y="136">Sessions Meridian starts itself are never captured.</text>
+  <path class="d-line" d="M220 49H268" marker-end="url(#ca-a)"/>
+  <path class="d-line" d="M220 119H268" marker-end="url(#ca-a)"/>
+
+  <!-- the main row -->
+  <rect class="d-file" x="20" y="200" width="150" height="70" rx="12"/>
+  <text class="d-tb" x="95" y="226" text-anchor="middle">Transcript</text>
+  <text class="d-ts" x="95" y="244" text-anchor="middle">Claude Code's own,</text>
+  <text class="d-ts" x="95" y="259" text-anchor="middle">read, never changed</text>
+
+  <rect class="d-box" x="210" y="200" width="140" height="70" rx="12"/>
+  <text class="d-tb" x="280" y="226" text-anchor="middle">Redact</text>
+  <text class="d-ts" x="280" y="244" text-anchor="middle">known secret shapes</text>
+  <text class="d-ts" x="280" y="259" text-anchor="middle">become [REDACTED]</text>
+
+  <rect class="d-file" x="390" y="200" width="160" height="70" rx="12"/>
+  <text class="d-tb" x="470" y="226" text-anchor="middle">Episode</text>
+  <text class="d-tms" x="470" y="244" text-anchor="middle">&lt;date&gt;-&lt;id8&gt;.md</text>
+  <text class="d-ts" x="470" y="259" text-anchor="middle">new part appended, no model</text>
+
+  <rect class="d-box" x="590" y="200" width="150" height="70" rx="12"/>
+  <circle class="d-dot" cx="726" cy="213" r="4.5"/>
+  <text class="d-tb" x="665" y="226" text-anchor="middle">Extract</text>
+  <text class="d-ts" x="665" y="244" text-anchor="middle">one Sonnet call a piece,</text>
+  <text class="d-ts" x="665" y="259" text-anchor="middle">no tools, hooks off</text>
+
+  <path class="d-line" d="M505 146V172H95V198" marker-end="url(#ca-a)"/>
+  <path class="d-line" d="M170 235H208" marker-end="url(#ca-a)"/>
+  <path class="d-line" d="M350 235H388" marker-end="url(#ca-a)"/>
+  <path class="d-line" d="M550 235H588" marker-end="url(#ca-a)"/>
+  <text class="d-ts" x="556" y="290">pieces of at most</text>
+  <text class="d-ts" x="556" y="304">100,000 characters</text>
+
+  <!-- outputs -->
+  <rect class="d-file" x="510" y="326" width="230" height="58" rx="12"/>
+  <text class="d-tb" x="625" y="350" text-anchor="middle">Inbox item</text>
+  <text class="d-tms" x="625" y="368" text-anchor="middle">extract-&lt;episode&gt;-s&lt;n&gt;-p&lt;k&gt;.md</text>
+  <path class="d-line" d="M665 270V324" marker-end="url(#ca-a)"/>
+
+  <rect class="d-box" x="20" y="326" width="300" height="58" rx="12"/>
+  <text class="d-tb" x="170" y="350" text-anchor="middle">Start a pass, if one is due</text>
+  <text class="d-ts" x="170" y="368" text-anchor="middle">detached; see the passes</text>
+  <path class="d-line" d="M510 355H322" marker-end="url(#ca-a)"/>
+  <text class="d-ts" x="352" y="348">then</text>
+
+  <text class="d-ts" x="20" y="414">The answer NOTHING writes no file. The sweep sends at most 6 pieces; the rest wait for the next sweep.</text>
+</svg>

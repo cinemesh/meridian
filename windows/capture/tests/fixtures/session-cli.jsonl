@@ -1,0 +1,10 @@
+{"type":"mode","mode":"default","sessionId":"aaaaaaaa-1111-2222-3333-444444444444"}
+{"type":"user","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","cwd":"C:\\Studio\\Proj","message":{"role":"user","content":"we decided the nightly runs at 03:30"}}
+{"type":"assistant","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","message":{"role":"assistant","content":[{"type":"thinking","thinking":"THINKING SHOULD NOT APPEAR"},{"type":"text","text":"Noted: nightly at 03:30."}]}}
+{"type":"assistant","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","message":{"role":"assistant","content":[{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"TOOLUSE SHOULD NOT APPEAR"}}]}}
+{"type":"user","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"TOOL OUTPUT SHOULD NOT APPEAR"}]}}
+{"type":"user","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","isMeta":true,"message":{"role":"user","content":"META SHOULD NOT APPEAR"}}
+{"type":"user","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","message":{"role":"user","content":"<system-reminder>REMINDER SHOULD NOT APPEAR</system-reminder>"}}
+{"type":"user","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","isSidechain":true,"message":{"role":"user","content":"SIDECHAIN SHOULD NOT APPEAR"}}
+{"type":"user","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","message":{"role":"user","content":[{"type":"text","text":"part XQ-0042-ZZ costs 56.97, café 知識"}]}}
+{"type":"user","entrypoint":"cli","sessionId":"aaaaaaaa-1111-2222-3333-444444444444","message":{"role":"user","content":"ok ship it"}}

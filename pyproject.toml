@@ -1,0 +1,46 @@
+[project]
+name = "meridian-memory"
+version = "0.2.0"
+description = "Meridian: one memory for you and Claude Code, kept in an Obsidian vault."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+# Exactly what the shipped Python imports (tests/test_plugin_manifest.py scans for it).
+dependencies = [
+    "mcp>=1,<2",
+    "pyyaml>=6",
+    "youtube-transcript-api>=1",
+]
+
+[project.optional-dependencies]
+# Local embeddings for the search index (integrations/obsidian-mcp-server/meridian_embed.py).
+embed = [
+    "fastembed>=0.9",
+    "numpy",
+]
+# Reading PDFs during ingest (scripts/ingest/documents.py).
+pdf = [
+    "pypdf>=4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+# A plugin, not a package: uv installs its dependencies, not the project itself.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Gated in CI. Line length is a convention, not a rule here: the backlog of long lines is not
+# fixed yet, so E501 stays off; other families are left out until the code meets them.
+select = ["F", "I", "PTH"]

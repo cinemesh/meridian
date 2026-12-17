@@ -1,0 +1,35 @@
+# Stamped to _system/Bases/Journal.base by bootstrap_vault.py and /meridian-memory:vault-init.
+# Folder names are filled in from scripts/vault_layout.py. Every dated page counts, whatever
+# its type: day pages, dev logs, meetings, reviews, health reports. Home embeds Recent.
+filters:
+  and:
+    - 'file.inFolder("{{JOURNAL}}")'
+# The day a page is about: its date key, else the date its name starts with, and the file's
+# modified time only when it has neither, so a later touch does not bring an old page back.
+formulas:
+  day: 'if(note.date, date(note.date), if(/^\d{4}-\d\d-\d\d/.matches(file.name), date(file.name.slice(0, 10)), file.mtime))'
+properties:
+  formula.day:
+    displayName: Day
+views:
+  - type: table
+    name: Recent
+    filters:
+      and:
+        - 'formula.day > now() - "14 days"'
+    order:
+      - formula.day
+      - file.name
+      - type
+      - project
+    sort:
+      - property: formula.day
+        direction: DESC
+  - type: table
+    name: By name
+    order:
+      - file.name
+      - type
+    sort:
+      - property: file.name
+        direction: DESC

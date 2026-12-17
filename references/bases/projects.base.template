@@ -1,0 +1,37 @@
+# Stamped to _system/Bases/Projects.base by bootstrap_vault.py and /meridian-memory:vault-init.
+# Folder names are filled in from scripts/vault_layout.py. Home embeds the Active view.
+filters:
+  and:
+    - 'file.inFolder("{{PROJECTS}}")'
+    - 'type == "project"'
+formulas:
+  stale_days: 'if(next_updated, ((now() - date(next_updated)) / 86400000).floor(), "")'
+properties:
+  next:
+    displayName: Next step
+  formula.stale_days:
+    displayName: Days since next
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - 'status == "active"'
+    order:
+      - file.name
+      - next
+      - next_updated
+      - formula.stale_days
+    sort:
+      - property: next_updated
+        direction: ASC
+  - type: table
+    name: Every project
+    order:
+      - file.name
+      - status
+      - repo
+      - next_updated
+    sort:
+      - property: file.name
+        direction: ASC

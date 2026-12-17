@@ -1,0 +1,40 @@
+# Stamped to _system/Bases/Knowledge.base by bootstrap_vault.py and /meridian-memory:vault-init.
+# Folder names are filled in from scripts/vault_layout.py. Views split the room by type.
+filters:
+  and:
+    - 'file.inFolder("{{KNOWLEDGE}}")'
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - type
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: People
+    filters:
+      and:
+        - 'type == "person"'
+    order:
+      - file.name
+      - role
+      - file.mtime
+  - type: table
+    name: Tools and systems
+    filters:
+      and:
+        - 'type == "entity"'
+    order:
+      - file.name
+      - file.mtime
+  - type: table
+    name: Lessons and references
+    filters:
+      and:
+        - 'type == "knowledge"'
+    order:
+      - file.name
+      - file.mtime

@@ -1,0 +1,33 @@
+# Python: virtual environments, caches, build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# Settings and secrets on one machine (the example file is tracked)
+.env
+.env.*
+!.env.example
+*.local
+CLAUDE.local.md
+
+# Claude Code's state for this folder
+.claude/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node
+node_modules/
+npm-debug.log*

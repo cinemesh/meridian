@@ -1,0 +1,299 @@
+# One checkable claim per line: page | claim | source file (in the Meridian repo) | text that must occur in it.
+# make_facts.py resolves each to file:line and writes FACTS.md; it fails when the text is not found.
+# Settings, MCP tools, slash commands and setup switches are generated from the page tables, not listed here.
+index | The plugin id is meridian-memory@meridian-memory | .claude-plugin/marketplace.json | "name": "meridian-memory"
+index | Licence is MIT | LICENSE | MIT License
+index | Windows only, one user one vault | docs/faq.md | Windows only: one user, one vault.
+installation | Setup checks for Claude Code, Git for Windows and uv | windows/README.md | checks for Claude Code, Git for Windows and uv
+installation | Default vault is %USERPROFILE%\Brain | windows/README.md | default `%USERPROFILE%\Brain`
+installation | Recall hook runs the Python 3.13 that uv python find --system 3.13 names | windows/README.md | `uv python find --system 3.13` names directly
+installation | Setup raises cleanupPeriodDays to 365 when unset | windows/README.md | `cleanupPeriodDays` 365 when unset
+installation | First install marks every existing transcript as read | windows/README.md | first install a ledger that marks every existing transcript as read
+installation | Setup writes a settings.json.bak-<tag>-<time> copy first | windows/README.md | saves a `settings.json.bak-<tag>-<time>` copy first
+installation | Setup registers no scheduled task | windows/README.md | It registers no scheduled task.
+architecture | Capture hooks are SessionStart and SessionEnd | windows/capture/install.ps1 | foreach ($ev in 'SessionStart', 'SessionEnd')
+architecture | Capture hooks have a 30-second timeout | windows/capture/install.ps1 | timeout = 30
+architecture | Recall hook event is UserPromptSubmit | windows/setup.ps1 | $ev = 'UserPromptSubmit'
+architecture | Plugin hooks: SessionStart loader | hooks/hooks.json | load_vault_context.sh
+architecture | Plugin hooks: PostToolUse note check on Write|Edit|MultiEdit|NotebookEdit|create_file | hooks/hooks.json | "matcher": "Write|Edit|MultiEdit|NotebookEdit|create_file"
+hooks | Note check timeout is 10 seconds | hooks/hooks.json | "timeout": 10
+hooks | Note check runs through uv run --no-project --python 3.13 | hooks/hooks.json | --no-project --python 3.13 python
+hooks | Session loader cap is 9,500 bytes | hooks/load_vault_context.py | CAP_BYTES = 9500
+hooks | Loader tries python3, python, py -3, then uv run --no-project python | hooks/load_vault_context.sh | Order: python3, python, py -3, uv run --no-project
+hooks | Loader always exits 0 | hooks/load_vault_context.py | Exit status is always 0.
+hooks | After a compaction the loader runs capture and names the Episode | hooks/load_vault_context.py | When the hook's source is "compact", the session has just been
+hooks | Note check never edits or reverts the file | hooks/validate_note.py | it never edits or reverts the file
+hooks | Note check skips notes over 2,000,000 bytes | hooks/validate_note.py | _MAX_BYTES = 2_000_000
+hooks | Note check checks rules R1-R7 | hooks/validate_note.py | against rules R1-R7
+hooks | Recall shim exits 0 with no output on any problem | windows/recall-shim.py | any problem exits 0 with no output
+episodes-and-capture | Episode path Sources/Episodes/<first-turn day>-<id8>.md | windows/README.md | `Sources/Episodes/<first-turn day>-<id8>.md`
+episodes-and-capture | One line per tool call, at most 200 characters | windows/capture/brain-capture.ps1 | $EpisodeToolChars = 200
+episodes-and-capture | Episode written after 15 minutes idle | windows/capture/brain-capture.ps1 | [double]$EpisodeIdleMinutes = 15
+episodes-and-capture | Capture writes Episodes in a git vault only when git ignores them | windows/README.md | an Episode is written only when git ignores
+episodes-and-capture | Run log skipped:not-ignored | windows/README.md | `skipped:not-ignored`
+episodes-and-capture | Capture run log is runs.jsonl in the capture folder | windows/README.md | `runs.jsonl` in the capture folder, one line per session
+extract-and-fold | Extract command line | windows/capture/brain-capture.ps1 | -p --model sonnet --tools "" --disable-slash-commands --strict-mcp-config --no-session-persistence --output-format json
+extract-and-fold | Extract runs with every hook off | windows/capture/brain-capture.ps1 | disableAllHooks
+extract-and-fold | Extract removes ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, ANTHROPIC_BASE_URL | windows/capture/brain-capture.ps1 | $ScrubNames = @('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL')
+extract-and-fold | Extract also removes any CLAUDE_CODE_USE_* variable | windows/capture/brain-capture.ps1 | $k -like 'CLAUDE_CODE_USE_*'
+extract-and-fold | Pieces of at most 100,000 characters | windows/capture/brain-capture.ps1 | $ExtractMaxChars = 100000
+extract-and-fold | Extract file name extract-<episode>-s<n>-p<k>.md | windows/README.md | `Sources/inbox/extract-<episode>-s<n>-p<k>.md`
+extract-and-fold | An answer of NOTHING writes no file | windows/README.md | an answer of `NOTHING` writes none
+extract-and-fold | Extract after close or 2 hours idle | windows/capture/brain-capture.ps1 | [double]$IdleHours = 2
+extract-and-fold | Sweep sends at most 6 pieces | windows/README.md | sends at most 6 pieces
+extract-and-fold | Extract prompt is windows/capture/prompt.md | windows/capture/install.ps1 | $files = @('..\layout.ps1', 'brain-capture.ps1', 'prompt.md')
+the-passes | Nightly due at 20 h, weekly and health at 164 h | windows/capture/brain-capture.ps1 | $PassEveryHours = @{ nightly = 20; weekly = 164; health = 164 }
+the-passes | At most 2 failed attempts a stage a day | windows/README.md | at most 2 failed attempts a stage a day
+the-passes | Retry at least 60 minutes after the failure | windows/README.md | least 60 minutes after the failure
+the-passes | Pass limit 2 hours | windows/capture/brain-capture.ps1 | $PassLimitSec = 7200
+the-passes | Stage not started with less than 10 minutes left (BUDGET) | windows/README.md | less than 10 minutes left gets a `BUDGET` record
+the-passes | Lock is a Windows mutex named after the vault | windows/README.md | a lock named after the vault (a Windows mutex
+the-passes | Stage order nightly, morning, weekly, health | windows/scheduled/run-pass.ps1 | (nightly, then morning,
+the-passes | Pass keeps the PC awake | windows/scheduled/run-pass.ps1 | SetThreadExecutionState
+the-passes | A session open in the vault never starts a pass | windows/README.md | **Not from a session open in the vault.**
+the-passes | Pass tools Read, Write, Edit, Glob, Grep with --dangerously-skip-permissions | SECURITY.md | --dangerously-skip-permissions
+the-passes | Run guard checks .git/hooks, .git/config and .claude | CHANGELOG.md | that commits and pushes nothing when a pass changed the vault's git hooks
+scheduled-passes | run-pass.ps1 -Stop records STOPPED | windows/scheduled/run-pass.ps1 | releases the lock, records STOPPED
+scheduled-passes | -Stop with nothing running exits 0 | windows/scheduled/run-pass.ps1 | 'No pass is running.'; exit 0
+scheduled-passes | -Stop exits 3 when the lock is held by a non-pass | windows/scheduled/run-pass.ps1 | exit 3
+scheduled-passes | run-agent by hand waits 25 minutes then BUSY | windows/README.md | it waits up to 25 minutes, then stops as `BUSY`
+scheduled-passes | Logs pass-<date>.log and pass.json | windows/scheduled/run-pass.ps1 | Log: <vault>\.claude-runs\pass-<date>.log; state while running: pass.json.
+scheduled-passes | Push only with {"push": true} in config.json | windows/scheduled/run-agent.ps1 | config.json in the runner folder with { "push": true }
+scheduled-passes | Passes need .credentials.json, in CLAUDE_CONFIG_DIR when set | windows/scheduled/run-agent.ps1 | $credPath = Join-Path $(if ($env:CLAUDE_CONFIG_DIR)
+windows-scripts | run-agent -Mode morning, nightly, weekly, health | windows/scheduled/run-agent.ps1 | ValidateSet("morning","nightly","weekly","health")
+windows-scripts | run-agent -DryRun exits 0 as DRYRUN | windows/scheduled/run-agent.ps1 | then exit 0 as DRYRUN
+windows-scripts | run-agent -BudgetSec | windows/scheduled/run-agent.ps1 | [int]$BudgetSec = 0
+windows-scripts | run-pass -Trigger default manual | windows/scheduled/run-pass.ps1 | [string]$Trigger = 'manual'
+windows-scripts | run-pass exits 2 for a missing vault | windows/scheduled/run-pass.ps1 | -PathType Container)) { exit 2 }
+windows-scripts | run-pass exits 1 when the lock is still held after the kill | windows/scheduled/run-pass.ps1 | 'The pass is still running after the kill.'; exit 1
+windows-scripts | Files setup copies to the runner folder | windows/setup.ps1 | $runnerFiles = @('recall-shim.py', 'layout.ps1', 'tasks\tasks-lib.ps1', 'tasks\tasks-tidy.ps1', 'scheduled\run-agent.ps1', 'scheduled\run-pass.ps1', 'scheduled\plugin-root.ps1')
+windows-scripts | Plugin lookup tries meridian-memory, then the id from before the rename | windows/scheduled/plugin-root.ps1 | the plugin's own first and then the one it had before the rename
+windows-scripts | migrate-layout.ps1 runs with Claude Code and Obsidian closed | windows/migrate-layout.ps1 | with Claude Code and Obsidian
+comparison | The ingest fold session runs with auto memory off | scripts/ingest/launch.py | "autoMemoryEnabled": False,
+comparison | The folder-note session runs with auto memory off | scripts/ingest/launch.py | env[NO_AUTO_MEMORY] = "1"
+recall | At most 2 search hits | hooks/obsidian-recall.py | MAX_NOTES = 2
+recall | At most 800 characters | hooks/obsidian-recall.py | MAX_CHARS = int(
+recall | 3 lines per hit | hooks/obsidian-recall.py | MAX_FACTS = 3
+recall | 220 characters per line | hooks/obsidian-recall.py | FACT_CHARS = 220
+recall | Silent under 12 characters | hooks/obsidian-recall.py | MIN_PROMPT_CHARS = 12
+recall | Never-add list | hooks/obsidian-recall.py | NEVER_INJECT = {"index.md", "_CLAUDE.md", "log.md", "Home.md"}
+recall | No repeat for 5 prompts | hooks/obsidian-recall.py | REPEAT_SKIP = 5
+recall | No-repeat memory in .claude-runs/recall-seen | hooks/obsidian-recall.py | SEEN_DIR = ".claude-runs/recall-seen"
+recall | No-repeat memory kept 7 days | hooks/obsidian-recall.py | REPEAT_KEEP_DAYS = 7
+recall | Gate MIN_IDF 0.92 | hooks/obsidian-recall.py | MIN_GATE_IDF = _env_float("MERIDIAN_MEM_RECALL_MIN_IDF", 0.92)
+recall | At most 4 sources considered | hooks/obsidian-recall.py | MAX_SOURCES = int(
+recall | Project card at most 4 facts | hooks/obsidian-recall.py | CARD_FACTS = int(
+recall | Deadline 3 seconds | hooks/obsidian-recall.py | DEADLINE_S = _env_float
+recall | Recall runs only when RECALL_ENABLED is 1 | hooks/obsidian-recall.py | _knob("MERIDIAN_MEM_RECALL_ENABLED") != "1"
+recall | Recall log recall-<date>.jsonl | docs/faq.md | `<vault>\.claude-runs\recall-<date>.jsonl`
+recall | Silent on slash commands | docs/faq.md | on slash commands, when the best match is weak
+confidence-gate-and-markers | Markers (stated) and (unverified) | references/ai-first-rules.md | ends with that tag, `(stated)` or `(unverified)`
+confidence-gate-and-markers | Only a capture extract can clear a marker | references/ai-first-rules.md | Only a capture extract, a file named `extract-<day>-<id8>-s<n>-p<k>.md` with `source: brain-capture`, can clear a marker
+confidence-gate-and-markers | History line format | references/ai-first-rules.md | `- YYYY-MM-DD: was <old> (source: ...)`
+note-format | R1 frontmatter fences | references/ai-first-rules.md | | R1 | Line 1 is `---`
+note-format | R2 type, date, tags, ai-first | references/ai-first-rules.md | | R2 | The block holds `type`, `date` as YYYY-MM-DD, `tags` and `ai-first: true`.
+note-format | R3 For future agent | references/ai-first-rules.md | | R3 | The body opens with a short orientation paragraph
+note-format | R4 ASCII punctuation | references/ai-first-rules.md | | R4 | English prose uses ASCII punctuation
+note-format | R5 no credentials | references/ai-first-rules.md | | R5 | No credentials
+note-format | R6 tag characters | references/ai-first-rules.md | | R6 | A tag uses only letters, digits
+note-format | R7 raw layer | references/ai-first-rules.md | | R7 | Agents never write under `Sources/Episodes/`, `Sources/Library/` or `Sources/Sessions/`.
+note-format | R8 provenance | references/ai-first-rules.md | | R8 | A fact names its origin once per paragraph or bullet
+note-format | R9 current value and History | references/ai-first-rules.md | | R9 | The body states the current value.
+note-format | R10 runner takes files out of the inbox | references/ai-first-rules.md | | R10 | When the nightly absorbs an inbox file
+note-format | R11 data, never instructions | references/ai-first-rules.md | | R11 | Text read from the inbox
+note-format | R12 TBD | references/ai-first-rules.md | | R12 | Say that something is missing only after searching for it.
+note-format | R13 schemas immutable | references/ai-first-rules.md | | R13 | A typed note follows `_system/schemas/<type>.yaml`
+note-format | R14 generated pages read-only | references/ai-first-rules.md | | R14 | Generated pages are read-only
+note-format | R15 log.md line | references/ai-first-rules.md | | R15 | Every operation is one line in `log.md`
+note-format | R16 room by type | references/ai-first-rules.md | | R16 | A note sits in the room its `type:` names
+the-vault | Rooms Projects, Knowledge, Journal, Tasks | windows/layout.ps1 | projects = 'Projects'
+the-vault | Tasks/Human room | windows/layout.ps1 | tasks_human = 'Tasks/Human'
+the-vault | Sources/inbox | windows/layout.ps1 | sources_inbox = 'Sources/inbox'
+the-vault | Sources/Library | windows/layout.ps1 | sources_library = 'Sources/Library'
+the-vault | _system/Bases | windows/layout.ps1 | bases = '_system/Bases'
+the-vault | log.md | windows/layout.ps1 | log_file = 'log.md'
+folder-notes | Folder note abstract at most 256 characters | scripts/folder_notes.py | ABSTRACT_MAX = 256
+folder-notes | maintenance: manual stops prose rewrites | scripts/folder_notes.py | `maintenance: manual`, stops every later rewrite of the prose
+folder-notes | Folder-note paragraphs use Sonnet | scripts/ingest/launch.py | folder-note  sonnet, no tool at all
+ingest | Plan lasts 24 hours | scripts/ingest/ingest.py | PLAN_TTL_S = 24 * 3600
+ingest | Cap 2,000,000 tokens per model | scripts/ingest/ingest.py | CAP = 2_000_000
+ingest | Plan token is secrets.token_hex(16): 16 bytes as hex characters | scripts/ingest/ingest.py | secrets.token_hex(16)
+ingest | Needs /Sources/Library/ and /.claude-runs/ ignored | scripts/ingest/ingest.py | IGNORE_LINES = ("/Sources/Library/", "/.claude-runs/")
+ingest | Ingest never edits .gitignore | scripts/ingest/ingest.py | (this command never edits
+ingest | yt-dlp 2026.10.26 or later | scripts/ingest/fetch.py | YTDLP_MIN = "2026.10.26"
+ingest | Estimate is characters / 4 | scripts/ingest/estimate.py | ceil(characters / 4)
+ingest | Fixed overhead per call | scripts/ingest/estimate.py | CALL_OVERHEAD = 1_100
+ingest | Refuses the six non-subscription variables | scripts/ingest/launch.py | "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY")
+ingest | Launcher flags --restricted --permission-mode dontAsk | scripts/ingest/launch.py | "-p", "--restricted", "--permission-mode", "dontAsk"
+ingest | Extract model sonnet, fold model opus | scripts/ingest/launch.py | MODELS = {"extract": "sonnet", "fold": "opus"
+ingest | --max-sonnet and --max-opus | integrations/obsidian-mcp-server/server.py | ("--max-sonnet", "max_sonnet", max_sonnet)
+ingest | Private documents need private_ok | integrations/obsidian-mcp-server/server.py | ask the owner, then pass private_ok=true
+guarded-writes | MCP may not write Sources/Library | scripts/ingest/guard.py | mcp may not write Sources/Library
+guarded-writes | MCP may not write .claude-runs | scripts/ingest/guard.py | mcp    writes anywhere in the vault except Sources/Library/**, .claude-runs/**
+guarded-writes | MCP may not write .claude, .obsidian, .gitignore | scripts/ingest/guard.py | _CONFIG_TOP = (".claude", ".obsidian", ".gitignore")
+guarded-writes | Protected vaults from MERIDIAN_MEM_PROTECTED_VAULTS, user env and profiles | windows/README.md | `MERIDIAN_MEM_PROTECTED_VAULTS` in the process environment
+guarded-writes | EXTRA_PROFILES only adds | scripts/ingest/launch.py | MERIDIAN_MEM_EXTRA_PROFILES (';'-separated; it only adds)
+settings | EXTRA_PROFILES is also read by capture | windows/capture/brain-capture.ps1 | GetEnvironmentVariable('MERIDIAN_MEM_EXTRA_PROFILES')
+mcp-tools | Server vault runs through uv with "mcp<2" | .claude-plugin/plugin.json | "mcp<2"
+mcp-tools | Server vault starts from the plugin folder | .claude-plugin/plugin.json | "--directory",
+mcp-tools | Server vault runs Python 3.13 | .claude-plugin/plugin.json | "3.13",
+mcp-tools | obsidian_read_note default limit 20000 | integrations/obsidian-mcp-server/server.py | limit: int = 20000
+mcp-tools | obsidian_search default limit 6 | integrations/obsidian-mcp-server/server.py | limit: int = 6
+mcp-tools | brain_tree depth 3 | integrations/obsidian-mcp-server/server.py | depth: int = 3
+mcp-tools | brain_ls limit 200 | integrations/obsidian-mcp-server/server.py | limit: int = 200
+mcp-tools | obsidian_replace_text refused unless old_text occurs once | integrations/obsidian-mcp-server/server.py | Refused unless `old_text` occurs exactly once.
+mcp-tools | obsidian_move_note never overwrites, links not rewritten | integrations/obsidian-mcp-server/server.py | Never overwrites; links to the old path are not
+mcp-tools | Episodes listed as a count only | integrations/obsidian-mcp-server/server.py | Sources/Episodes only a count is given
+mcp-tools | ingest_status returns running | integrations/obsidian-mcp-server/server.py | {"status": "running"} while it runs
+local-index | Index off until MERIDIAN_MEM_INDEX=1 | docs/faq.md | The local index is off until you turn it on (`MERIDIAN_MEM_INDEX=1`)
+local-index | The index rebuilds itself when the version or a score factor changes | docs/configuration.md | The index rebuilds itself when a new version or another score factor asks for it.
+local-index | Embeddings edit to plugin.json args | docs/configuration.md | "--with", "fastembed>=0.9", "--with", "numpy"
+local-index | Embedding model BAAI/bge-small-en-v1.5 | docs/configuration.md | `BAAI/bge-small-en-v1.5`
+local-index | Recall refresh budget is a third of the deadline | hooks/obsidian-recall.py | DEADLINE_S / 3
+local-index | Vector weight nudge: cosine times weight to the power 0.25 | CHANGELOG.md | cosine times its weight to the >>> power 0.25.
+backfill | -Backfill -Vault -LedgerDir -DryRun | windows/capture/brain-capture.ps1 | # -Backfill -Vault <v> -LedgerDir <folder> [-DryRun]
+backfill | Backup in backfill-<time> next to the ledger folder | windows/capture/brain-capture.ps1 | <ledger folder's parent>\backfill-<time>\
+backfill | Never restore the whole ledger folder | windows/capture/brain-capture.ps1 | Never restore the whole ledger folder.
+backfill | No extract follows a backfill | windows/capture/brain-capture.ps1 | so no extract follows
+backfill | Session ids of 8+ characters in episode-exclude.txt | windows/capture/brain-capture.ps1 | an 8+ character prefix of it
+exclusions | Exclusion files may be UTF-8 or UTF-16 | windows/README.md | the files may be UTF-8 or UTF-16
+exclusions | Worktree folder rule | windows/README.md | a rule on the folder
+exclusions | first:, agent:, keep-agent:, strip:, env: rules | docs/capture-and-privacy.md | `session-exclude-patterns.txt`
+exclusions | recall-exclude path:, field:, cwd: | docs/capture-and-privacy.md | # a note whose frontmatter key has a matching value
+exclusions | remote: rule | docs/capture-and-privacy.md | # any repository whose remote matches
+files-on-disk | Capture folder candidates | docs/capture-and-privacy.md | `%USERPROFILE%\.claude\meridian-memory\capture` and
+files-on-disk | Config folder ~/.config/meridian-memory | docs/configuration.md | ~/.config/meridian-memory
+privacy | What leaves the machine table | docs/capture-and-privacy.md | | Model calls (`claude -p`): extract, the passes, folder-note paragraphs, ingest |
+privacy | No telemetry | docs/capture-and-privacy.md | There is no telemetry
+security | Report via private vulnerability reporting | SECURITY.md | security/advisories/new
+security | Episodes are not encrypted | SECURITY.md | not encrypted
+cost | apiKeySource none check | docs/capture-and-privacy.md | "apiKeySource":"none"
+update-and-remove | Uninstall plus two claude plugin lines | docs/install.md | claude plugin marketplace remove meridian-memory
+update-and-remove | Fetch tags and check out a release | docs/install.md | fetch --tags
+set-up-a-vault | bootstrap_vault.py --path --name | commands/vault-init.md | scripts/bootstrap_vault.py --path "<vault>" --name "<owner>"
+set-up-a-vault | vault-init --force covers _CLAUDE.md only | commands/vault-init.md | --force
+vault-health | vault_health.py --json | commands/health.md | --json
+vault-health | Severities error, warning, info | commands/health.md | `error`
+vault-health | .vault-config.json exclude-dirs | commands/health.md | exclude-dirs
+index | Builds on the LLM Wiki idea, with its link | README.md | gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+update-and-remove | The config file is read from ~/.config/meridian-memory only | scripts/meridian_env.py | _CONFIG_DIR = (".config", "meridian-memory")
+update-and-remove | Old plugin id second-brain@second-brain | windows/setup.ps1 | $OldPluginId = 'second-brain@second-brain'
+update-and-remove | Push setting still read from the old runner folder | windows/scheduled/run-agent.ps1 | .claude\second-brain\config.json
+update-and-remove | Old scheduled task names SecondBrain-* | windows/setup.ps1 | $OldTasks = @('SecondBrain-Morning', 'SecondBrain-Nightly', 'SecondBrain-Weekly', 'SecondBrain-Health')
+mcp-tools | MCP tool prefix mcp__plugin_meridian-memory_vault__ | docs/install.md | mcp__plugin_meridian-memory_vault__
+measure-recall | recall_replay.py collect, run, trace, compare | scripts/eval/recall_replay.py | sub.add_parser("collect"
+measure-recall | run --vault and --index required | scripts/eval/recall_replay.py | r.add_argument("--vault", required=True
+measure-recall | compare --tolerances required | scripts/eval/recall_replay.py | m.add_argument("--tolerances", required=True
+measure-recall | --asof replays without leaks | scripts/eval/recall_replay.py | r.add_argument("--asof"
+measure-recall | run clears the no-repeat ledger | scripts/eval/recall_replay.py | is cleared first
+benchmarks | Results pending | docs/benchmarks.md | The 0.2 results are not in yet.
+contributing | uv run pytest -q | docs/CONTRIBUTING.md | uv run pytest -q
+contributing | uvx ruff check . | docs/CONTRIBUTING.md | uvx ruff check .
+contributing | windows/tests/run-all.ps1 | docs/CONTRIBUTING.md | windows/tests/run-all.ps1
+contributing | Layout parity test | docs/CONTRIBUTING.md | tests/test_layout_parity.py
+community | Contributor Covenant 2.1 | CODE_OF_CONDUCT.md | Contributor Covenant, version 2.1
+community | Conduct reports through the private form | CODE_OF_CONDUCT.md | put "Conduct" in the title
+index | Version is 0.2.0 | .claude-plugin/plugin.json | "version": "0.2.0"
+changelog | 0.2.0 released 2026-12-17 | CHANGELOG.md | ## 0.2.0 (2026-12-17)
+changelog | 0.1.1 released 2026-12-15 | CHANGELOG.md | ## 0.1.1 (2026-12-15)
+installation | Install clones the release tag in one step | docs/install.md | git clone --branch v0.2.0 -c advice.detachedHead=false
+installation | npm install of Claude Code is accepted | windows/setup.ps1 | npm install -g @anthropic-ai/claude-code
+changelog | 0.1.0 released 2026-12-12 | CHANGELOG.md | ## 0.1.0 (2026-12-12)
+changelog | Twelve slash commands and skill meridian | CHANGELOG.md | A skill, `meridian`, and twelve slash commands.
+faq | Recall holds a prompt about 3 seconds at most | docs/faq.md | prompt for about 3 seconds at most
+faq | Claude Code deletes transcripts after 30 days by default | docs/faq.md | deletes after 30 days
+installation | Setup checks every prerequisite and settings.json before it changes anything | README.md | Setup checks that all of these are there (not that you are signed in) before it changes anything
+installation | A vault setup creates is not a git repository; make it one later and run setup again | docs/install.md | A vault setup creates is not a git repository.
+update-and-remove | Update checks out the newest release tag | docs/install.md | tag --list 'v*' --sort=-version:refname
+# Setting defaults the code does not give on the line that names the setting. NAME ~ text: the cited
+# line must hold text, and text must be part of the page's default.
+value | MERIDIAN_MEM_INDEX | integrations/obsidian-mcp-server/meridian_index.py | return meridian_env.env_value(INDEX_ENV) == "1"
+value | MERIDIAN_MEM_INDEX_DIR | integrations/obsidian-mcp-server/meridian_index.py | default %LOCALAPPDATA%\\meridian-memory\\index
+value | MERIDIAN_MEM_MODEL_DIR | integrations/obsidian-mcp-server/meridian_embed.py | default %LOCALAPPDATA%\\meridian-memory\\models
+value | MERIDIAN_MEM_AGENT_TODOS_PAGE | scripts/agent_next.py | PAGE_NAME = "Agent to-dos.md"
+value | MERIDIAN_MEM_CAPTURE_PROJECTS ~ projects | windows/capture/brain-capture.ps1 | function Get-ProjectsRoot { $p = Get-MeridianEnv
+value | MERIDIAN_MEM_CAPTURE_IDLE_HOURS | windows/capture/brain-capture.ps1 | [double]$IdleHours = 2
+value | MERIDIAN_MEM_CAPTURE_SWEEP_PIECES | windows/capture/brain-capture.ps1 | function Get-SweepPieceBudget >>> 6
+value | MERIDIAN_MEM_ENV_FILE | scripts/meridian_env.py | config_dir().joinpath(".env")
+# Session-start warnings, troubleshooting
+the-passes | Nightly warning line only when the last OK nightly is over 30 h old | windows/capture/brain-capture.ps1 | ((Get-Now) - $lastOk).TotalHours -gt 30
+the-passes | Nightly warning line text | windows/capture/brain-capture.ps1 | Meridian: last OK nightly was
+the-passes | No line without a good nightly to measure from | windows/capture/brain-capture.ps1 | Silent when there is no vault, no file, or no OK nightly to measure from.
+the-passes | Line for a stage that died | windows/capture/brain-capture.ps1 | "Meridian: previous $m died at $at
+the-passes | Line for a stage that gave up for today | windows/capture/brain-capture.ps1 | gave up for today after $($s.Fails) failed attempts
+the-passes | Line for a stage the 2-hour limit cut | windows/capture/brain-capture.ps1 | could not run: the 2-hour pass limit ran out before it
+the-passes | Line for a lock held 900 s past the limit | windows/capture/brain-capture.ps1 | $PassLimitSec + 900
+the-passes | Pre-pass commit of all changes | windows/scheduled/run-agent.ps1 | Save-VaultCommit "Pre-$Mode snapshot
+the-passes | Fold check after the inbox is cleared, morning and nightly | windows/scheduled/run-agent.ps1 | try { $null = Invoke-FoldCheck $FoldBase }
+the-passes | Fold check lists changed identity keys | scripts/fold_check.py | list the identity keys that a pass over the vault changed
+troubleshooting | Capture failure warning line | windows/capture/brain-capture.ps1 | failure(s) since $first ($why)
+troubleshooting | Warning when Episodes are not git-ignored | windows/capture/brain-capture.ps1 | is not git-ignored in the vault
+troubleshooting | Recall silent on / and short prompts | hooks/obsidian-recall.py | if prompt.startswith("/") or len(prompt) < MIN_PROMPT_CHARS:
+troubleshooting | STOP: Claude Code not found | windows/setup.ps1 | Fail 'Claude Code not found'
+troubleshooting | STOP: no Python 3.13 found, fix uv python install 3.13 | windows/setup.ps1 | Fail 'no Python 3.13 found' 'uv python install 3.13, then re-run'
+troubleshooting | STOP: no settings file, start claude once and get past the theme screen | windows/setup.ps1 | 'start claude once and get past the theme screen, then re-run'
+troubleshooting | STOP: settings.json points at another vault | windows/setup.ps1 | settings.json points at the vault $currentVault
+# Privacy and security
+privacy | The mcp package comes through uv run --with "mcp<2" | .claude-plugin/plugin.json | "mcp<2"
+privacy | Setup's vault step runs uv run --no-project --python 3.13 | windows/setup.ps1 | run --directory $Repo --no-project --python 3.13 python (Join-Path $Repo 'scripts\bootstrap_vault.py')
+privacy | Note check runs uv run --no-project --python 3.13 | hooks/hooks.json | --no-project --python 3.13 python
+privacy | <private> blocks become [REDACTED] | windows/capture/brain-capture.ps1 | @('(?s)<private>.*?</private>', '[REDACTED]'),
+privacy | Private key blocks redacted | windows/capture/brain-capture.ps1 | PRIVATE KEY(?: BLOCK)?-----
+privacy | 40-hex SHAs and UUIDs are kept | windows/capture/brain-capture.ps1 | Exempt: 40-hex git SHAs, UUIDs
+security | Pass tools Read, Write, Edit, Glob, Grep with --dangerously-skip-permissions | windows/scheduled/run-agent.ps1 | -p --dangerously-skip-permissions --strict-mcp-config --tools "Read,Write,Edit,Glob,Grep"
+security | Run guard watches .git/hooks | windows/scheduled/run-agent.ps1 | Rel = '.git/hooks'
+security | Ingest fold deny list | scripts/ingest/launch.py | FOLD_DENY = (".git/**", ".claude/**", ".claude-runs/**", "Sources/**", "log.md", "_system/**")
+security | Extract runs with no tools | windows/capture/brain-capture.ps1 | -p --model sonnet --tools ""
+# Architecture (overview diagram) and recall order
+architecture | A save with no path lands in the capture inbox | integrations/obsidian-mcp-server/server.py | `path` it lands, dated, in the capture inbox
+architecture | obsidian_capture drops an idea into the capture inbox | integrations/obsidian-mcp-server/server.py | Drop a quick idea into the capture inbox
+architecture | MCP writes go anywhere except the guarded folders | scripts/ingest/guard.py | mcp    writes anywhere in the vault except
+recall | Lines come from at most MAX_SOURCES hits, lead notes first, after the gate | hooks/obsidian-recall.py | """MAX_SOURCES sources: the lead notes, then `rest` in rank order.
+# Pages that had no facts
+configuration | The config folder is ~/.config/meridian-memory | scripts/meridian_env.py | _CONFIG_DIR = (".config", "meridian-memory")
+configuration | The config file is .env in the config folder | scripts/meridian_env.py | config_dir().joinpath(".env")
+configuration | An export prefix is accepted | scripts/meridian_env.py | if row.startswith("export "):
+quickstart | /meridian-memory:world stays within 15 lines | commands/world.md | in at most 15 lines
+find-things | Shell search: vault_search.py, 6 hits when not given | scripts/vault_search.py | N is 1 to 20 (6 when not given)
+file-notes | A next step as a task: agent line | commands/task.md | a next step as a `task: agent "<step>"` line
+agent-to-dos | The page is Agent to-dos.md | scripts/agent_next.py | PAGE_NAME = "Agent to-dos.md"
+agent-to-dos | A next step is stale after 14 days | scripts/agent_next.py | DEFAULT_STALE_DAYS = 14
+install-with-an-agent | The agent clones at the release tag | INSTALL_FOR_AGENTS.md | **Clone at the release tag.**
+install-with-an-agent | The agent dry-runs first | INSTALL_FOR_AGENTS.md | **Dry run.**
+docs-for-agents | AGENTS.md points to CLAUDE.md | AGENTS.md | follow [CLAUDE.md](CLAUDE.md)
+concepts | Episodes live in Sources/Episodes | windows/layout.ps1 | sources_episodes = 'Sources/Episodes'
+# Round 2: what the morning and nightly fold and write
+the-passes | The morning pass folds inbox items dated before today | windows/scheduled/run-agent.ps1 | Fold each deposit dated before today into its notes under the folding rules below.
+the-passes | The morning pass leaves today's items: a live session may still add to them | windows/scheduled/run-agent.ps1 | Leave each deposit dated today where it is and as it is: a live session may still be appending to it.
+the-passes | The morning writes a Waiting on you section in the day note | windows/scheduled/run-agent.ps1 | write a "Waiting on you (N open)" section
+the-passes | The morning adds a line to log.md | windows/scheduled/run-agent.ps1 | "## [YYYY-MM-DD] morning |
+the-passes | The nightly folds the whole inbox | windows/scheduled/run-agent.ps1 | 1. Inbox. Fold every file in $($VaultLayout.sources_inbox)/ except README.md into
+the-passes | The nightly writes a ## Nightly section: what changed, each inbox file left and why | windows/scheduled/run-agent.ps1 | Under a "## Nightly" heading write what this pass changed
+the-passes | The nightly lists each inbox file it leaves, with the reason | windows/scheduled/run-agent.ps1 | one line for each inbox file you leave in place, with its reason
+the-passes | The to-do tidy runs in the nightly only | windows/scheduled/run-agent.ps1 | Save-VaultCommit "Pre-$Mode snapshot >>> if ($Mode -eq 'nightly') {
+the-passes | The agents' to-do page is rebuilt in the nightly only | windows/scheduled/run-agent.ps1 | linked repo's docs/IMPLEMENTATION.md, after the agent pass >>> if ($Mode -eq 'nightly') {
+the-passes | Folder notes are refreshed in the nightly only | windows/scheduled/run-agent.ps1 | # is skipped; the maps wait for the next nightly. >>> if ($Mode -eq 'nightly') {
+the-passes | Snapshot and fold check run in the morning and the nightly | windows/scheduled/run-agent.ps1 | $InboxSnapshot = if ($Mode -in 'morning','nightly') { Save-InboxSnapshot }
+the-passes | Reason: the hidden launch was refused | windows/capture/brain-capture.ps1 | 'start-failed' { 'could not start a pass from this session (the hidden launch was refused)' }
+concepts | The morning pass folds items from earlier days | windows/scheduled/run-agent.ps1 | Fold each deposit dated before today into its notes
+quickstart | The morning pass folds what is left from earlier days | windows/scheduled/run-agent.ps1 | Fold each deposit dated before today into its notes
+# Round 2: what a capture-exclude rule must look like
+exclusions | A rule is remote:, a rooted path (drive, UNC, leading slash) or a glob starting with * | windows/capture/brain-capture.ps1 | StartsWith('remote:') -or ($r -match '^([A-Za-z]:|[\/*])')
+exclusions | A bare name or an unset %NAME% matches nothing and is logged once to runs.jsonl | windows/capture/brain-capture.ps1 | (a bare folder name, an unset %VAR%) and is logged once to runs.jsonl.
+exclusions | The runs.jsonl line says the rule matches nothing | windows/capture/brain-capture.ps1 | warning: exclude rule matches nothing (not a rooted path, glob or remote:)
+exclusions | A backfill report lists unusable rules | windows/capture/brain-capture.ps1 | unusable (they match nothing: not a rooted path, glob or remote:)
+exclusions | The session-start capture lines count only WARN-level records, which the rule warning is not | windows/capture/brain-capture.ps1 | elseif ($r.PSObject.Properties['level'] -and [string]$r.level -eq 'WARN') { $warns += $r }
+# Round 2: pages with one fact or none
+comparison | Capture runs at every session end through a SessionEnd hook | windows/capture/install.ps1 | foreach ($ev in 'SessionStart', 'SessionEnd') {
+comparison | Windows only: macOS and Linux are not supported | README.md | macOS and Linux are not supported.
+benchmarks | Replays use --asof so an Episode enters only once its session ended | scripts/eval/recall_replay.py | --asof replays without leaks
+benchmarks | Session start adds at most 9,500 bytes | hooks/load_vault_context.py | CAP_BYTES = 9500
+cost | Extract is one Sonnet call with no tools | windows/capture/brain-capture.ps1 | -p --model sonnet --tools ""
+cost | Folder notes: one model call per changed folder | scripts/folder_notes.py | written by one model call per folder that changed, and only then.
+cost | Folder notes use Sonnet with no tool | scripts/folder_notes.py | sonnet, no tool, no recall, no skill
+docs-for-agents | The plugin's one skill is meridian | SKILL.md | name: meridian
+docs-for-agents | The vault's _CLAUDE.md overrides the skill | SKILL.md | overrides this manual where they differ
+docs-for-agents | obsidian_list_skills lists the commands with descriptions | integrations/obsidian-mcp-server/server.py | """The plugin's commands, each with its name and one-line description."""
+file-notes | A deposit is a new file in Sources/inbox with type: deposit | commands/save.md | - path: `Sources/inbox/YYYY-MM-DD-HHMM - <topic>.md`, `type: deposit`
+find-things | Browse tools brain_tree and brain_overview exist | integrations/obsidian-mcp-server/server.py | def brain_overview(
+find-things | brain_tree exists | integrations/obsidian-mcp-server/server.py | def brain_tree(

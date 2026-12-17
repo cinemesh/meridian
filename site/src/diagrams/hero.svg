@@ -1,0 +1,65 @@
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="he-title he-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="he-title">Capture, fold, recall</title>
+  <desc id="he-desc">Claude Code sessions are captured word for word into Episodes in your vault. An extract and the nightly pass fold what settled into curated notes. Before your next prompt, recall adds at most 800 characters from the vault, or nothing.</desc>
+  <defs>
+    <marker id="he-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="he-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head-accent" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <!-- sessions -->
+  <g>
+    <rect class="d-box-soft" x="22" y="40" width="104" height="30" rx="8"/>
+    <line class="d-faint-line" x1="34" y1="51" x2="104" y2="51"/><line class="d-faint-line" x1="34" y1="59" x2="86" y2="59"/>
+    <rect class="d-box-soft" x="40" y="80" width="104" height="30" rx="8"/>
+    <line class="d-faint-line" x1="52" y1="91" x2="128" y2="91"/><line class="d-faint-line" x1="52" y1="99" x2="100" y2="99"/>
+    <rect class="d-box-soft" x="22" y="120" width="104" height="30" rx="8"/>
+    <line class="d-faint-line" x1="34" y1="131" x2="110" y2="131"/><line class="d-faint-line" x1="34" y1="139" x2="78" y2="139"/>
+    <text class="d-ts" x="84" y="172" text-anchor="middle">your Claude Code sessions</text>
+  </g>
+
+  <!-- the vault -->
+  <rect class="d-zone" x="186" y="24" width="388" height="160" rx="14"/>
+  <text class="d-ts" x="202" y="44">your vault: plain Markdown in a folder you choose</text>
+
+  <rect class="d-file" x="204" y="66" width="104" height="58" rx="10"/>
+  <text class="d-tb" x="256" y="90" text-anchor="middle">Episodes</text>
+  <text class="d-ts" x="256" y="108" text-anchor="middle">word for word</text>
+
+  <rect class="d-file" x="330" y="66" width="96" height="58" rx="10"/>
+  <text class="d-tb" x="378" y="90" text-anchor="middle">Inbox</text>
+  <text class="d-ts" x="378" y="108" text-anchor="middle">extracted items</text>
+
+  <rect class="d-accent-box" x="448" y="66" width="110" height="58" rx="10"/>
+  <text class="d-tb" x="503" y="90" text-anchor="middle">Curated notes</text>
+  <text class="d-ts" x="503" y="108" text-anchor="middle">with history</text>
+
+  <path class="d-line" d="M308 95H328" marker-end="url(#he-a)"/>
+  <circle class="d-dot" cx="318" cy="84" r="4"/>
+  <text class="d-ts" x="318" y="61" text-anchor="middle">extract</text>
+  <path class="d-line-accent" d="M426 95H446" marker-end="url(#he-aa)"/>
+  <text class="d-ts" x="204" y="150">Projects/  Knowledge/  Journal/  Sources/  Tasks/</text>
+  <text class="d-ts" x="204" y="166">Archive/  _system/</text>
+
+  <path class="d-line" d="M144 95H202" marker-end="url(#he-a)"/>
+
+  <!-- the next prompt -->
+  <rect class="d-dark" x="616" y="60" width="124" height="70" rx="12"/>
+  <text class="d-td" x="678" y="91" text-anchor="middle">Your next</text>
+  <text class="d-td" x="678" y="109" text-anchor="middle">prompt</text>
+  <path class="d-line" d="M574 95H614" marker-end="url(#he-a)"/>
+
+  <!-- the three verbs -->
+  <line class="d-line" x1="40" y1="214" x2="720" y2="214"/>
+  <circle class="d-no" cx="130" cy="214" r="6"/>
+  <circle class="d-dot" cx="380" cy="214" r="6"/>
+  <circle class="d-no" cx="630" cy="214" r="6"/>
+  <text class="d-verb" x="130" y="242" text-anchor="middle">CAPTURE</text>
+  <text class="d-ts" x="130" y="261" text-anchor="middle">Write each session word for word,</text>
+  <text class="d-ts" x="130" y="276" text-anchor="middle">secrets redacted. No model.</text>
+  <text class="d-verb" x="380" y="242" text-anchor="middle">FOLD</text>
+  <text class="d-ts" x="380" y="261" text-anchor="middle">Extract items, then merge each into the note</text>
+  <text class="d-ts" x="380" y="276" text-anchor="middle">it belongs to, with a dated history.</text>
+  <text class="d-verb" x="630" y="242" text-anchor="middle">RECALL</text>
+  <text class="d-ts" x="630" y="261" text-anchor="middle">Add at most 800 characters before</text>
+  <text class="d-ts" x="630" y="276" text-anchor="middle">a prompt, or nothing. No model.</text>
+</svg>

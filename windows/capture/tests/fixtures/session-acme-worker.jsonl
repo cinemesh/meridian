@@ -1,0 +1,7 @@
+{"type":"agent-setting","agentSetting":"acme-orchestrator:worker-1","sessionId":"dddddddd-1111-2222-3333-444444444444"}
+{"type":"mode","mode":"normal","sessionId":"dddddddd-1111-2222-3333-444444444444"}
+{"type":"user","entrypoint":"cli","sessionId":"dddddddd-1111-2222-3333-444444444444","cwd":"C:\\Studio","message":{"role":"user","content":"Acme task card: WORKER-BRIEF"}}
+{"type":"assistant","entrypoint":"cli","sessionId":"dddddddd-1111-2222-3333-444444444444","message":{"role":"assistant","content":[{"type":"text","text":"Working on it."}]}}
+{"type":"user","entrypoint":"cli","sessionId":"dddddddd-1111-2222-3333-444444444444","message":{"role":"user","content":"WORKER-TURN-1 the coordinator says use the scratch folder"}}
+{"type":"user","entrypoint":"cli","sessionId":"dddddddd-1111-2222-3333-444444444444","message":{"role":"user","content":"WORKER-TURN-2 and commit on main"}}
+{"type":"user","entrypoint":"cli","sessionId":"dddddddd-1111-2222-3333-444444444444","message":{"role":"user","content":"WORKER-TURN-3 then push"}}

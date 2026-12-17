@@ -1,0 +1,34 @@
+{
+  "site": {
+    "name": "Meridian",
+    "tagline": "Long-term memory for Claude Code, kept as a folder of Markdown notes on your own Windows machine.",
+    "version": "0.2.0",
+    "repo": "https://github.com/cinemesh/meridian"
+  },
+  "tabs": [
+    {
+      "id": "docs",
+      "title": "Documentation",
+      "groups": [
+        {"title": "Getting started", "pages": ["index", "installation", "quickstart", "install-with-an-agent", "docs-for-agents"]},
+        {"title": "Core concepts", "pages": ["concepts", "architecture", "the-vault", "episodes-and-capture", "extract-and-fold", "the-passes", "recall", "confidence-gate-and-markers", "folder-notes", "agent-to-dos", "guarded-writes"]},
+        {"title": "Guides", "pages": ["find-things", "file-notes", "ingest", "exclusions", "local-index", "backfill", "vault-health", "set-up-a-vault", "update-and-remove"]},
+        {"title": "Operate", "pages": ["setup-switches", "scheduled-passes", "cost", "privacy", "security", "troubleshooting"]}
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Reference",
+      "groups": [
+        {"title": "Reference", "pages": ["configuration", "settings", "mcp-tools", "slash-commands", "hooks", "windows-scripts", "note-format", "files-on-disk", "benchmarks", "measure-recall"]}
+      ]
+    },
+    {
+      "id": "project",
+      "title": "Project",
+      "groups": [
+        {"title": "Project", "pages": ["faq", "comparison", "changelog", "contributing", "community"]}
+      ]
+    }
+  ]
+}

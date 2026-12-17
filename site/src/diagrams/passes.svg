@@ -1,0 +1,117 @@
+<svg viewBox="0 0 760 500" role="img" aria-labelledby="pa-title pa-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="pa-title">How the passes start and what each one writes</title>
+  <desc id="pa-desc">A pass starts when a session starts or when capture finishes a session, never from a timer. The due check reads last-run.txt in the vault's run folder and starts run-pass.ps1 detached. One pass runs per vault, under a lock, for at most two hours. run-pass.ps1 runs every stage that is due, one at a time. The nightly stage is due after 20 hours and leaves folded notes, a Nightly section in the day note, folder notes, the agents' to-do page, a log line and a commit. The morning stage runs once a calendar day after the nightly, folds inbox items dated before today and writes the day's Journal page. The weekly and health stages are due after 164 hours and write a weekly review and a vault health report.</desc>
+  <defs>
+    <marker id="pa-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <!-- triggers -->
+  <rect class="d-dark" x="20" y="24" width="170" height="54" rx="12"/>
+  <text class="d-td" x="105" y="47" text-anchor="middle">A session starts</text>
+  <text class="d-tds" x="105" y="65" text-anchor="middle">capture's start hook</text>
+  <rect class="d-dark" x="20" y="92" width="170" height="54" rx="12"/>
+  <text class="d-td" x="105" y="115" text-anchor="middle">Capture finishes</text>
+  <text class="d-tds" x="105" y="133" text-anchor="middle">a closed session</text>
+
+  <!-- due check -->
+  <rect class="d-box" x="20" y="178" width="170" height="70" rx="12"/>
+  <text class="d-tb" x="105" y="202" text-anchor="middle">Due check</text>
+  <text class="d-tms" x="105" y="220" text-anchor="middle">last-run.txt</text>
+  <text class="d-ts" x="105" y="236" text-anchor="middle">no timer, no scheduled task</text>
+  <path class="d-line" d="M105 146V176" marker-end="url(#pa-a)"/>
+  <path class="d-line" d="M190 51H204V164H130V176" marker-end="url(#pa-a)"/>
+
+  <!-- runner -->
+  <rect class="d-box" x="20" y="280" width="170" height="104" rx="12"/>
+  <text class="d-tb" x="105" y="304" text-anchor="middle">run-pass.ps1</text>
+  <text class="d-ts" x="105" y="324" text-anchor="middle">one pass per vault (a lock)</text>
+  <text class="d-ts" x="105" y="340" text-anchor="middle">2 hours for the sequence</text>
+  <text class="d-ts" x="105" y="356" text-anchor="middle">keeps the PC awake</text>
+  <text class="d-ts" x="105" y="372" text-anchor="middle">detached, no window</text>
+  <path class="d-line" d="M105 248V278" marker-end="url(#pa-a)"/>
+
+  <!-- stage table -->
+  <text class="d-ta" x="250" y="30">STAGE</text>
+  <text class="d-ta" x="372" y="30">DUE WHEN</text>
+  <text class="d-ta" x="536" y="30">LEAVES</text>
+
+  <rect class="d-box" x="236" y="42" width="504" height="92" rx="12"/>
+  <circle class="d-dot" cx="726" cy="55" r="4.5"/>
+  <text class="d-tb" x="250" y="66">nightly</text>
+  <text class="d-t" x="372" y="66">20 hours or more since</text>
+  <text class="d-t" x="372" y="84">the last good nightly</text>
+  <text class="d-t" x="536" y="66">folded notes, folder notes,</text>
+  <text class="d-t" x="536" y="84">the agents' to-do page,</text>
+  <text class="d-t" x="536" y="102">## Nightly in the day note,</text>
+  <text class="d-t" x="536" y="120">a log.md line, a git commit</text>
+
+  <rect class="d-box" x="236" y="144" width="504" height="58" rx="12"/>
+  <circle class="d-dot" cx="726" cy="157" r="4.5"/>
+  <text class="d-tb" x="250" y="168">morning</text>
+  <text class="d-t" x="372" y="168">once a calendar day,</text>
+  <text class="d-t" x="372" y="186">after the nightly</text>
+  <text class="d-t" x="536" y="168">older inbox items folded,</text>
+  <text class="d-tm" x="536" y="186">Journal/&lt;date&gt;.md</text>
+
+  <rect class="d-box" x="236" y="212" width="504" height="58" rx="12"/>
+  <circle class="d-dot" cx="726" cy="225" r="4.5"/>
+  <text class="d-tb" x="250" y="236">weekly</text>
+  <text class="d-t" x="372" y="236">164 hours or more</text>
+  <text class="d-tm" x="536" y="236">Journal/&lt;date&gt; -</text>
+  <text class="d-tm" x="536" y="254">Weekly Review.md</text>
+
+  <rect class="d-box" x="236" y="280" width="504" height="58" rx="12"/>
+  <circle class="d-dot" cx="726" cy="293" r="4.5"/>
+  <text class="d-tb" x="250" y="304">health</text>
+  <text class="d-t" x="372" y="304">164 hours or more</text>
+  <text class="d-tm" x="536" y="304">Journal/&lt;date&gt; -</text>
+  <text class="d-tm" x="536" y="322">Vault Health.md</text>
+
+  <path class="d-line" d="M232 44H226V336H232"/>
+  <path class="d-line" d="M190 300H224" marker-end="url(#pa-a)"/>
+  <text class="d-ts" x="246" y="356">Stages run one at a time, in this order. A failed stage is tried again 60 minutes later at the</text>
+  <text class="d-ts" x="246" y="370">earliest, at most twice a day.</text>
+
+  <!-- anatomy of a nightly -->
+  <rect class="d-panel" x="20" y="398" width="720" height="92" rx="12"/>
+  <text class="d-ta" x="36" y="420">INSIDE A NIGHTLY PASS</text>
+  <g>
+    <rect class="d-box" x="36" y="432" width="64" height="44" rx="8"/>
+    <text class="d-ts" x="68" y="453" text-anchor="middle">pre-pass</text>
+    <text class="d-ts" x="68" y="467" text-anchor="middle">commit</text>
+    <rect class="d-box" x="113" y="432" width="64" height="44" rx="8"/>
+    <text class="d-ts" x="145" y="453" text-anchor="middle">to-do</text>
+    <text class="d-ts" x="145" y="467" text-anchor="middle">tidy</text>
+    <rect class="d-box" x="190" y="432" width="64" height="44" rx="8"/>
+    <text class="d-ts" x="222" y="453" text-anchor="middle">inbox</text>
+    <text class="d-ts" x="222" y="467" text-anchor="middle">snapshot</text>
+    <rect class="d-box" x="267" y="432" width="64" height="44" rx="8"/>
+    <circle class="d-dot" cx="324" cy="439" r="3.5"/>
+    <text class="d-ts" x="299" y="453" text-anchor="middle">headless</text>
+    <text class="d-ts" x="299" y="467" text-anchor="middle">session</text>
+    <rect class="d-box" x="344" y="432" width="64" height="44" rx="8"/>
+    <text class="d-ts" x="376" y="453" text-anchor="middle">guard</text>
+    <text class="d-ts" x="376" y="467" text-anchor="middle">check</text>
+    <rect class="d-box" x="421" y="432" width="64" height="44" rx="8"/>
+    <text class="d-ts" x="453" y="453" text-anchor="middle">absorbed</text>
+    <text class="d-ts" x="453" y="467" text-anchor="middle">files out</text>
+    <rect class="d-box" x="498" y="432" width="64" height="44" rx="8"/>
+    <text class="d-ts" x="530" y="453" text-anchor="middle">fold</text>
+    <text class="d-ts" x="530" y="467" text-anchor="middle">check</text>
+    <rect class="d-box" x="575" y="432" width="78" height="44" rx="8"/>
+    <circle class="d-dot" cx="646" cy="439" r="3.5"/>
+    <text class="d-ts" x="614" y="453" text-anchor="middle">to-dos,</text>
+    <text class="d-ts" x="614" y="467" text-anchor="middle">folder notes</text>
+    <rect class="d-box" x="666" y="432" width="64" height="44" rx="8"/>
+    <text class="d-ts" x="698" y="453" text-anchor="middle">commit</text>
+    <text class="d-ts" x="698" y="467" text-anchor="middle">push opt-in</text>
+    <path class="d-line" d="M100 454H112" marker-end="url(#pa-a)"/>
+    <path class="d-line" d="M177 454H189" marker-end="url(#pa-a)"/>
+    <path class="d-line" d="M254 454H266" marker-end="url(#pa-a)"/>
+    <path class="d-line" d="M331 454H343" marker-end="url(#pa-a)"/>
+    <path class="d-line" d="M408 454H420" marker-end="url(#pa-a)"/>
+    <path class="d-line" d="M485 454H497" marker-end="url(#pa-a)"/>
+    <path class="d-line" d="M562 454H574" marker-end="url(#pa-a)"/>
+    <path class="d-line" d="M653 454H665" marker-end="url(#pa-a)"/>
+  </g>
+</svg>

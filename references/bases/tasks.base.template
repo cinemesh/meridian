@@ -1,0 +1,43 @@
+# Stamped to _system/Bases/Tasks.base by bootstrap_vault.py and /meridian-memory:vault-init.
+# Folder names are filled in from scripts/vault_layout.py. Human lists the open items that wait
+# on the owner; code alone writes them (agent_next.py waiting), so this view only reads.
+filters:
+  and:
+    - 'file.inFolder("{{TASKS}}")'
+    - 'type != "generated"'
+views:
+  - type: table
+    name: Human
+    filters:
+      and:
+        - 'file.inFolder("{{TASKS}}/Human")'
+        - 'status == "open"'
+    order:
+      - file.name
+      - project
+      - requested
+      - reason
+      - date
+    sort:
+      - property: date
+        direction: ASC
+  - type: table
+    name: Archive
+    filters:
+      and:
+        - 'file.inFolder("{{TASKS}}/Archive")'
+    order:
+      - file.name
+      - project
+      - status
+      - date
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: All
+    order:
+      - file.name
+      - status
+      - project
+      - date

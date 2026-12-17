@@ -1,0 +1,9 @@
+# Line endings. Git stores text with LF; these files also check out with LF on Windows, because
+# bash and the hooks read them and a CR breaks them.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+commands/*.md eol=lf text
+
+# Redaction tests hash these fixtures, so git keeps every byte as committed (no CRLF conversion).
+windows/capture/tests/fixtures/** -text

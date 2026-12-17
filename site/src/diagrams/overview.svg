@@ -1,0 +1,112 @@
+<svg viewBox="0 0 760 520" role="img" aria-labelledby="ov-title ov-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="ov-title">How Meridian fits together</title>
+  <desc id="ov-desc">The write path: a Claude Code session ends, the capture hook writes an Episode with no model, a Sonnet extract leaves items in the inbox, and the nightly pass folds them into curated notes. The read path: before each prompt the recall hook runs one keyword search over the notes, and the optional local index, and adds a short block or nothing. During a session the MCP server searches the vault and sends every write through the write guard: edits go straight into the notes, while quick captures and saves with no path land in the inbox.</desc>
+  <defs>
+    <marker id="ov-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <!-- path labels -->
+  <rect class="d-pill" x="230" y="10" width="86" height="18" rx="9"/><text class="d-pill-t" x="273" y="23" text-anchor="middle">WRITE PATH</text>
+  <rect class="d-pill" x="230" y="226" width="80" height="18" rx="9"/><text class="d-pill-t" x="270" y="239" text-anchor="middle">READ PATH</text>
+
+  <!-- the session -->
+  <rect class="d-dark" x="20" y="150" width="130" height="280" rx="12"/>
+  <text class="d-td" x="85" y="282" text-anchor="middle">Claude Code</text>
+  <text class="d-td" x="85" y="300" text-anchor="middle">session</text>
+  <text class="d-tds" x="85" y="320" text-anchor="middle">you and Claude</text>
+
+  <!-- write path, row 1 -->
+  <rect class="d-box" x="230" y="36" width="150" height="58" rx="12"/>
+  <text class="d-tb" x="305" y="60" text-anchor="middle">Capture hook</text>
+  <text class="d-ts" x="305" y="78" text-anchor="middle">PowerShell, no model</text>
+
+  <rect class="d-file" x="420" y="36" width="150" height="58" rx="12"/>
+  <text class="d-tb" x="495" y="60" text-anchor="middle">Episodes</text>
+  <text class="d-tms" x="495" y="78" text-anchor="middle">Sources/Episodes/</text>
+
+  <rect class="d-box" x="600" y="36" width="140" height="58" rx="12"/>
+  <circle class="d-dot" cx="726" cy="49" r="4.5"/>
+  <text class="d-tb" x="670" y="60" text-anchor="middle">Extract</text>
+  <text class="d-ts" x="670" y="78" text-anchor="middle">Sonnet, no tools</text>
+
+  <!-- write path, row 2 -->
+  <rect class="d-file" x="230" y="128" width="150" height="62" rx="12"/>
+  <text class="d-tb" x="305" y="150" text-anchor="middle">Curated notes</text>
+  <text class="d-tms" x="305" y="166" text-anchor="middle">Projects/ Knowledge/</text>
+  <text class="d-tms" x="305" y="180" text-anchor="middle">Journal/</text>
+
+  <rect class="d-box" x="420" y="128" width="150" height="62" rx="12"/>
+  <circle class="d-dot" cx="556" cy="141" r="4.5"/>
+  <text class="d-tb" x="495" y="152" text-anchor="middle">Nightly pass</text>
+  <text class="d-ts" x="495" y="170" text-anchor="middle">when due, file tools only</text>
+
+  <rect class="d-file" x="600" y="128" width="140" height="62" rx="12"/>
+  <text class="d-tb" x="670" y="152" text-anchor="middle">Inbox</text>
+  <text class="d-tms" x="670" y="170" text-anchor="middle">Sources/inbox/</text>
+
+  <!-- write path arrows -->
+  <path class="d-line" d="M85 150V65H228" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="96" y="44">session end,</text>
+  <text class="d-ts" x="96" y="58">next session start</text>
+  <path class="d-line" d="M380 65H418" marker-end="url(#ov-a)"/>
+  <path class="d-line" d="M570 65H598" marker-end="url(#ov-a)"/>
+  <path class="d-line" d="M670 94V126" marker-end="url(#ov-a)"/>
+  <path class="d-line" d="M600 159H572" marker-end="url(#ov-a)"/>
+  <path class="d-line" d="M420 159H382" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="682" y="107">items cite</text>
+  <text class="d-ts" x="682" y="119">their turns</text>
+
+  <!-- read path, row 3 -->
+  <rect class="d-box" x="230" y="256" width="150" height="58" rx="12"/>
+  <text class="d-tb" x="305" y="280" text-anchor="middle">Recall hook</text>
+  <text class="d-ts" x="305" y="298" text-anchor="middle">each prompt, no model</text>
+
+  <rect class="d-box" x="420" y="256" width="150" height="58" rx="12"/>
+  <text class="d-tb" x="495" y="280" text-anchor="middle">Search</text>
+  <text class="d-ts" x="495" y="298" text-anchor="middle">keyword, whole words</text>
+
+  <rect class="d-file" x="600" y="256" width="140" height="58" rx="12"/>
+  <text class="d-tb" x="670" y="280" text-anchor="middle">Local index</text>
+  <text class="d-ts" x="670" y="298" text-anchor="middle">optional, SQLite</text>
+
+  <!-- read path, row 4 -->
+  <rect class="d-box" x="230" y="372" width="150" height="58" rx="12"/>
+  <text class="d-tb" x="305" y="396" text-anchor="middle">MCP server vault</text>
+  <text class="d-ts" x="305" y="414" text-anchor="middle">while a session is open</text>
+
+  <rect class="d-box" x="600" y="372" width="140" height="58" rx="12"/>
+  <text class="d-tb" x="670" y="396" text-anchor="middle">Write guard</text>
+  <text class="d-ts" x="670" y="414" text-anchor="middle">checks every write</text>
+
+  <!-- read path arrows -->
+  <path class="d-line" d="M150 272H228" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="160" y="266">prompt</text>
+  <path class="d-line" d="M230 298H152" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="158" y="314">800 chars</text>
+  <text class="d-ts" x="158" y="327">or nothing</text>
+  <path class="d-line" d="M380 285H418" marker-end="url(#ov-a)"/>
+  <path class="d-line" d="M600 285H572" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="577" y="330">index on:</text>
+  <text class="d-ts" x="577" y="343">notes + Episodes</text>
+  <path class="d-line" d="M305 190V222H495V254" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="318" y="216">notes are scanned, or read from the index</text>
+  <path class="d-line" d="M150 401H228" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="160" y="394">tool calls</text>
+  <path class="d-line" d="M355 372V350H520V316" marker-end="url(#ov-a)"/>
+  <text class="d-tms" x="372" y="364">obsidian_search</text>
+  <path class="d-line" d="M380 418H598" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="400" y="411">save, update, move</text>
+  <path class="d-line" d="M740 401H752V200H368V192" marker-end="url(#ov-a)"/>
+  <path class="d-line" d="M752 200V166H742" marker-end="url(#ov-a)"/>
+  <text class="d-ts" x="572" y="216">edits notes; quick captures and</text>
+  <text class="d-ts" x="572" y="229">saves with no path go to the inbox</text>
+
+  <!-- legend -->
+  <line class="d-faint-line" x1="20" y1="458" x2="740" y2="458"/>
+  <circle class="d-dot" cx="30" cy="484" r="4.5"/>
+  <text class="d-ts" x="42" y="488">model call (a claude -p session)</text>
+  <rect class="d-box" x="246" y="476" width="22" height="16" rx="4"/>
+  <text class="d-ts" x="276" y="488">code that runs</text>
+  <rect class="d-file" x="388" y="476" width="22" height="16" rx="4"/>
+  <text class="d-ts" x="418" y="488">files on your disk</text>
+</svg>

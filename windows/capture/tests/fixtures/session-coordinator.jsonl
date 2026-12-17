@@ -1,0 +1,15 @@
+{"type":"agent-setting","agentSetting":"acme-orchestrator:coordinator","sessionId":"cccccccc-1111-2222-3333-444444444444"}
+{"type":"mode","mode":"normal","sessionId":"cccccccc-1111-2222-3333-444444444444"}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","cwd":"C:\\Studio","message":{"role":"user","content":"HUMAN-1 set up the notes vault for the new project"}}
+{"type":"assistant","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"assistant","content":[{"type":"text","text":"Starting a worker for the notes vault."}]}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"user","content":"[acme] 1 new message (ACME-NOTICE-1)"}}
+{"type":"assistant","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"assistant","content":[{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"acme inbox"}}]}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"ACME-TOOL-OUTPUT job finished"}]}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"user","content":"[acme] 3 new messages (ACME-NOTICE-3)"}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"user","content":"HUMAN-2 got\n[acme] 1 new message (ACME-NOTICE-MIXED)"}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"user","content":[{"type":"text","text":"Acme task card: ACME-BRIEF-PASTED"}]}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"user","content":"[acme job 7] ACME-PREAMBLE"}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","isCompactSummary":true,"message":{"role":"user","content":"This session is being continued from a previous conversation. COMPACT-SUMMARY"}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"user","content":"<task-notification>ACME-REMINDER</task-notification>"}}
+{"type":"user","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"user","content":[{"type":"text","text":"HUMAN-3 agreed, go ahead"}]}}
+{"type":"assistant","entrypoint":"cli","sessionId":"cccccccc-1111-2222-3333-444444444444","message":{"role":"assistant","content":[{"type":"text","text":"Sending the agreed fixes to a worker."}]}}

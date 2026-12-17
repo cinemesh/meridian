@@ -1,0 +1,9 @@
+# An invented example, used only by the tests: the sessions of a made-up orchestrator called Acme.
+# Its workers are never captured; its coordinator is kept, without the Acme notices.
+first:^Acme task card:
+first:^\[acme job [0-9]+\]
+agent:^acme-orchestrator:worker-
+agent:^acme-orchestrator:reviewer$
+keep-agent:^acme-orchestrator:coordinator
+strip:(?m)^\[acme\] [0-9]+ new messages?\b[^\n]*(\n|$)
+env:ACME_JOB_ID

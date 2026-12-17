@@ -1,0 +1,103 @@
+<svg viewBox="0 0 760 640" role="img" aria-labelledby="re-title re-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="re-title">What recall does before each prompt</title>
+  <desc id="re-desc">Recall first checks the cases in which it stays silent. Then it runs one keyword search and reads the top 6 hits; with the local index on, Episodes are searched too and the notes they pushed down are read back. It drops what it never adds and what it showed in the session's last 5 prompts. A confidence gate, asked of all hits and then of notes alone, decides what goes in; lines are then picked from at most 4 hits, lead notes first. It writes a block of at most 2 hits and 800 characters, or nothing, and logs one line. It makes no model call and gives up after 3 seconds.</desc>
+  <defs>
+    <marker id="re-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="re-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="d-head-muted" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <!-- deadline bracket -->
+  <path class="d-line-muted" d="M30 86V600"/>
+  <text class="d-ts" transform="translate(22 400) rotate(-90)" text-anchor="middle">3-second deadline: past it, recall adds nothing</text>
+
+  <!-- 1 prompt -->
+  <rect class="d-dark" x="50" y="20" width="250" height="48" rx="12"/>
+  <text class="d-td" x="175" y="40" text-anchor="middle">You send a prompt</text>
+  <text class="d-tds" x="175" y="57" text-anchor="middle">UserPromptSubmit</text>
+
+  <!-- step arrows -->
+  <path class="d-line" d="M175 68V88" marker-end="url(#re-a)"/>
+  <path class="d-line" d="M175 142V166" marker-end="url(#re-a)"/>
+  <path class="d-line" d="M175 220V244" marker-end="url(#re-a)"/>
+  <path class="d-line" d="M175 298V322" marker-end="url(#re-a)"/>
+
+  <!-- 2 silent checks -->
+  <rect class="d-box" x="50" y="90" width="250" height="52" rx="12"/>
+  <text class="d-tb" x="175" y="112" text-anchor="middle">Should recall run at all?</text>
+  <text class="d-ts" x="175" y="129" text-anchor="middle">checked before any search</text>
+  <rect class="d-panel" x="340" y="82" width="400" height="68" rx="10"/>
+  <text class="d-t" x="356" y="103">Silent when recall is off or no vault is set; the session or</text>
+  <text class="d-t" x="356" y="121">folder is excluded; the prompt starts with / or is under 12</text>
+  <text class="d-t" x="356" y="139">characters; recall-exclude.txt cannot be read.</text>
+  <path class="d-line-muted" d="M300 116H338" marker-end="url(#re-m)"/>
+
+  <!-- 3 search -->
+  <rect class="d-box" x="50" y="168" width="250" height="52" rx="12"/>
+  <text class="d-tb" x="175" y="190" text-anchor="middle">One keyword search</text>
+  <text class="d-ts" x="175" y="207" text-anchor="middle">reads the top 6 hits; no embeddings</text>
+  <rect class="d-panel" x="340" y="160" width="400" height="68" rx="10"/>
+  <text class="d-t" x="356" y="181">Index on: Episodes are searched too, and notes that</text>
+  <text class="d-t" x="356" y="199">Episodes pushed below the top 6 are read back, up to 6.</text>
+  <text class="d-t" x="356" y="217">Notes first: Episodes never cost a note its place.</text>
+  <path class="d-line-muted" d="M300 194H338" marker-end="url(#re-m)"/>
+
+  <!-- 4 filters -->
+  <rect class="d-box" x="50" y="246" width="250" height="52" rx="12"/>
+  <text class="d-tb" x="175" y="268" text-anchor="middle">Filters</text>
+  <text class="d-ts" x="175" y="285" text-anchor="middle">never-add list, no repeats</text>
+  <rect class="d-panel" x="340" y="238" width="400" height="68" rx="10"/>
+  <text class="d-t" x="356" y="259">Drops what recall never adds: index, rules, log, Home,</text>
+  <text class="d-t" x="356" y="277">inbox, library, skills, hubs, run files, your exclusions.</text>
+  <text class="d-t" x="356" y="295">Skips a note shown in the session's last 5 prompts.</text>
+  <path class="d-line-muted" d="M300 272H338" marker-end="url(#re-m)"/>
+
+  <!-- 5 gate -->
+  <rect class="d-accent-box" x="50" y="324" width="250" height="52" rx="12"/>
+  <text class="d-tb" x="175" y="346" text-anchor="middle">Confidence gate, asked twice</text>
+  <text class="d-ts" x="175" y="363" text-anchor="middle">all hits, then notes alone</text>
+  <rect class="d-panel" x="340" y="316" width="400" height="68" rx="10"/>
+  <text class="d-t" x="356" y="337">30 notes or more: the matched words must be rare</text>
+  <text class="d-t" x="356" y="355">enough (MIN_IDF 0.92). A smaller vault: the hit shares</text>
+  <text class="d-t" x="356" y="373">at least one real word with the prompt.</text>
+  <path class="d-line-muted" d="M300 350H338" marker-end="url(#re-m)"/>
+
+  <!-- 6 outcomes -->
+  <rect class="d-box-soft" x="50" y="404" width="166" height="62" rx="10"/>
+  <circle class="d-ok" cx="64" cy="418" r="4"/><circle class="d-ok" cx="76" cy="418" r="4"/>
+  <text class="d-tb" x="133" y="437" text-anchor="middle">both clear</text>
+  <text class="d-ts" x="133" y="455" text-anchor="middle">curated notes lead</text>
+  <rect class="d-box-soft" x="226" y="404" width="166" height="62" rx="10"/>
+  <circle class="d-ok" cx="240" cy="418" r="4"/><circle class="d-no" cx="252" cy="418" r="4"/>
+  <text class="d-tb" x="309" y="437" text-anchor="middle">first only</text>
+  <text class="d-ts" x="309" y="455" text-anchor="middle">hits as ranked</text>
+  <rect class="d-box-soft" x="402" y="404" width="166" height="62" rx="10"/>
+  <circle class="d-no" cx="416" cy="418" r="4"/><circle class="d-ok" cx="428" cy="418" r="4"/>
+  <text class="d-tb" x="485" y="437" text-anchor="middle">notes only</text>
+  <text class="d-ts" x="485" y="455" text-anchor="middle">Episodes dropped</text>
+  <rect class="d-box-soft" x="578" y="404" width="162" height="62" rx="10"/>
+  <circle class="d-no" cx="592" cy="418" r="4"/><circle class="d-no" cx="604" cy="418" r="4"/>
+  <text class="d-tb" x="659" y="437" text-anchor="middle">neither</text>
+  <text class="d-ts" x="659" y="455" text-anchor="middle">project card, or nothing</text>
+  <path class="d-line" d="M175 376V390H133V402" marker-end="url(#re-a)"/>
+  <path class="d-line" d="M175 390H309V402" marker-end="url(#re-a)"/>
+  <path class="d-line" d="M309 390H485V402" marker-end="url(#re-a)"/>
+  <path class="d-line" d="M485 390H659V402" marker-end="url(#re-a)"/>
+
+  <!-- 7 block -->
+  <rect class="d-dark" x="50" y="490" width="370" height="62" rx="12"/>
+  <text class="d-td" x="235" y="514" text-anchor="middle">A fenced block, marked as stored data</text>
+  <text class="d-tds" x="235" y="534" text-anchor="middle">at most 2 hits and 800 characters, or nothing</text>
+  <path class="d-line" d="M235 466V488" marker-end="url(#re-a)"/>
+  <text class="d-ts" x="245" y="482">lines from at most 4 hits, lead notes first</text>
+  <rect class="d-panel" x="440" y="490" width="300" height="62" rx="10"/>
+  <text class="d-t" x="456" y="512">3 lines a hit, 220 characters a line.</text>
+  <text class="d-t" x="456" y="530">Card and named-subject facts: 4 lines.</text>
+  <text class="d-ts" x="456" y="546">Not instructions: check before relying on it.</text>
+
+  <!-- 8 log -->
+  <rect class="d-file" x="50" y="572" width="370" height="46" rx="10"/>
+  <text class="d-tms" x="235" y="592" text-anchor="middle">.claude-runs/recall-&lt;date&gt;.jsonl</text>
+  <text class="d-ts" x="235" y="608" text-anchor="middle">one line: why it spoke or stayed silent; never the prompt text</text>
+  <path class="d-line" d="M235 552V570" marker-end="url(#re-a)"/>
+  <text class="d-ts" x="440" y="596">No model call anywhere on this page.</text>
+</svg>

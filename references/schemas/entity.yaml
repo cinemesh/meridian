@@ -1,0 +1,29 @@
+# The schema for `type: entity` notes. Bootstrap copies it into the vault's schemas folder, filling in
+# the folder names. The nightly fold reads it before it writes such a note; scripts/fold_check.py
+# reports every `immutable` key a pass changed. room, path and name repeat the note's row in
+# references/folder-map.md. Each key and body section names how a pass may change it:
+#   immutable  set once, then never changed: the note's identity
+#   replace    holds the current value; a changed fact (not a date stamp or a count) leaves one
+#              line under `## History`
+#   union      a list; items are added, never taken out
+#   patch      a section kept current in place; a changed fact leaves one line under `## History`
+#   append     a section that only grows: lines are added at its end, none edited or removed
+#   step       the agents' next step: the fold sets it from an inbox item's `task: agent` line
+#              and agent_next.py from a session; the newer source date wins; no History line
+# overview is the note's line in its folder note's map: {name} is the file name without .md.
+type: entity
+room: knowledge
+path: "{{KNOWLEDGE}}"
+name: <Name>.md
+fields:
+  type: immutable
+  date: immutable
+  ai-first: immutable
+  tags: union
+  aliases: union
+  summary: replace
+  status: replace
+sections:
+  For future agent: patch
+  History: append
+overview: "[[{name}]]: {summary}"
